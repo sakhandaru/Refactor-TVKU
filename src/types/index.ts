@@ -63,3 +63,11 @@ export interface PaginatedResponse<T> {
     total: number;
   };
 }
+
+export interface Slide {
+  id: number;
+  judul: string;
+  sub_judul: string;
+  gambar: string; // URL gambar slide
+  link_berita: string; // URL tujuan saat slide di-klik
+}

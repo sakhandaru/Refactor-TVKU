@@ -6,6 +6,8 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Phone, Mail, MapPin, Menu, X, ChevronDown } from 'lucide-react';
+import { useLanguageStore } from '@/app/store/languageStore'; // <-- 1. Impor store
+
 
 // Data menu bisa dipisahkan agar lebih rapi
 const menuItems = [
@@ -19,6 +21,15 @@ const menuItems = [
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  // 2. Gunakan hook untuk mengakses state dan action
+  const { lang, setLang } = useLanguageStore();
+
+  // Fungsi untuk mengganti bahasa (contoh sederhana)
+  const toggleLanguage = () => {
+    const newLang = lang === 'id' ? 'en' : 'id';
+    setLang(newLang);
+  };
 
   return (
     <header className="sticky top-0 z-50 bg-white shadow-md">
@@ -56,8 +67,12 @@ export default function Navbar() {
             </Link>
           ))}
           {/* Language Switcher Example */}
-          <div className="flex items-center cursor-pointer hover:text-[#1ABC9C]">
-            <span>ID</span>
+          <div
+            onClick={toggleLanguage} // 3. Panggil fungsi saat di-klik
+            className="flex items-center cursor-pointer hover:text-[#1ABC9C]"
+          >
+            {/* 4. Tampilkan state bahasa saat ini */}
+            <span className="uppercase">{lang}</span> 
             <ChevronDown size={16} />
           </div>
         </nav>
