@@ -1,0 +1,24 @@
+{
+  "navbar": {
+    "home": "Beranda",
+    "news": "Berita",
+    "seputar_udinus": "Seputar Udinus",
+    "language": "Bahasa",
+    "indonesia": "Indonesia",
+    "english": "Inggris"
+  },
+  "berita_page": {
+    "all_news": "Semua Berita",
+    "latest_news": "Berita Terbaru",
+    "news_category": "Kategori Berita",
+    "popular_news": "Berita Populer"
+  },
+  "program_page": {
+    "title": "Program Unggulan Kami",
+    "breadcrumb_home": "Home",
+    "breadcrumb_program": "Program",
+    "loading": "Loading...",
+    "error": "Error",
+    "try_again": "Try Again"
+  }
+}

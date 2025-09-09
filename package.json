@@ -3,25 +3,42 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
-    "start": "next start",
-    "lint": "eslint"
+    "dev": "next dev --turbo",
+    "build": "next build",
+    "build:turbo": "next build --turbo",
+    "build:analyze": "ANALYZE=true next build --turbo",
+    "build:analyze-webpack": "ANALYZE=true next build",
+    "trace:build": "TRACE_TURBOPACK=1 next build --turbo",
+    "trace:dev": "TRACE_TURBOPACK=1 next dev --turbo",
+    "analyze:turbopack": "TURBOPACK_ANALYZE=1 next build --turbo",
+    "analyze:size": "npm run build:turbo && npx next-bundle-analyzer"
   },
   "dependencies": {
+    "@tanstack/react-query": "^5.87.1",
+    "axios": "^1.11.0",
+    "hls.js": "^1.6.11",
+    "html-to-text": "^9.0.5",
+    "lucide-react": "^0.542.0",
+    "next": "15.5.2",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "next": "15.5.2"
+    "react-slick": "^0.31.0",
+    "slick-carousel": "^1.8.1",
+    "zustand": "^5.0.8"
   },
   "devDependencies": {
-    "typescript": "^5",
+    "@eslint/eslintrc": "^3",
+    "@next/bundle-analyzer": "^15.5.2",
+    "@tailwindcss/postcss": "^4",
+    "@tanstack/react-query-devtools": "^5.87.3",
+    "@types/html-to-text": "^9.0.4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@tailwindcss/postcss": "^4",
-    "tailwindcss": "^4",
+    "@types/react-slick": "^0.23.13",
     "eslint": "^9",
     "eslint-config-next": "15.5.2",
-    "@eslint/eslintrc": "^3"
+    "tailwindcss": "^4",
+    "typescript": "^5"
   }
 }
